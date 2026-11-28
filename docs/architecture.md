@@ -108,11 +108,11 @@ The desktop service stays bound to `127.0.0.1` with a per-launch bearer token. D
 
 ## Feature readiness
 
-Current code is a working prototype, not yet the target architecture: most behavior is in `src/peditx_ai.py`; the installer exists but no auto-updater, tray icon, or module split does. The installer should not claim those capabilities until implemented and exercised.
+Current code is a working prototype, not yet the target architecture: the backend is split into the `src/peditx_ai/` package (see CONTRIBUTING.md); the installer exists but no auto-updater or tray icon does. The installer should not claim those capabilities until implemented and exercised.
 
 ## Runtime
 
-- `src/peditx_ai.py` currently combines the local HTTP service, CLI, model API client, permission checks, session persistence, memory files, Claude-compatible skill loading, and Git synchronization. Split these responsibilities into platform-neutral modules and adapters as the next portability work.
+- `src/peditx_ai/` holds the HTTP service (`web/`), CLI (`cli.py`), model client, tool policy and tools (`tools/`), session, memory, skill and Git-sync services. `services.py` wires them together; the HTTP and CLI interfaces call the same services.
 - `web/index.html` provides the browser UI served by the local service.
 - `assets/peditx-ai.png` provides the app and UI logo.
 - `install/install.ps1` copies the app to `%LOCALAPPDATA%\peditx-ai`, creates Start Menu shortcuts, and registers an uninstaller entry. `packaging/installer.nsi` builds the NSIS per-user installer around the single-file exe.
@@ -123,4 +123,4 @@ The desktop HTTP service binds to `127.0.0.1:8765` (falling back to a dynamic po
 
 Development source: `PeDitX-AI-windows/` (see `peditx/peditx-ai-windows` on GitHub)
 
-Installed runtime: `%LOCALAPPDATA%\peditx-ai\` — the installer copies `peditx_ai.py` to the runtime root, `web\` and `assets\` alongside it. The backend chooses project paths while run from source and adjacent paths when installed.
+Installed runtime: `%LOCALAPPDATA%\peditx-ai\` — the installer copies `run_peditx_ai.py` and the `peditx_ai\` package to the runtime root, `web\` and `assets\` alongside it. The backend chooses project paths while run from source and adjacent paths when installed.

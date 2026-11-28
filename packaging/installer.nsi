@@ -29,7 +29,8 @@ RequestExecutionLevel user
 Section "Install"
     SetOutPath "$INSTDIR"
     File "..\dist\PeDitX-AI.exe"
-    File "..\src\peditx_ai.py"
+    File "..\src\run_peditx_ai.py"
+    File /r /x __pycache__ "..\src\peditx_ai"
     File /r "..\web"
     File /r "..\assets"
 
@@ -53,7 +54,8 @@ SectionEnd
 
 Section "Uninstall"
     Delete "$INSTDIR\PeDitX-AI.exe"
-    Delete "$INSTDIR\peditx_ai.py"
+    Delete "$INSTDIR\run_peditx_ai.py"
+    RMDir /r "$INSTDIR\peditx_ai"
     RMDir /r "$INSTDIR\web"
     RMDir /r "$INSTDIR\assets"
     Delete "$INSTDIR\Uninstall.exe"

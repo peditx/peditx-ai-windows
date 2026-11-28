@@ -19,7 +19,7 @@ jobs:
       - name: Build single-file exe
         run: |
           python -m pip install --upgrade pip pyinstaller
-          python -m PyInstaller --noconfirm --onefile --name PeDitX-AI --icon assets/peditx-ai.ico --add-data "web;web" --add-data "assets;assets" --paths src src/peditx_ai.py
+          python -m PyInstaller --noconfirm --onefile --name PeDitX-AI --icon assets/peditx-ai.ico --add-data "web;web" --add-data "assets;assets" --paths src src/run_peditx_ai.py
       - name: Install NSIS
         run: choco install nsis -y --no-progress
       - name: Build NSIS installer

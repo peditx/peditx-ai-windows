@@ -1,10 +1,9 @@
 # Assert api_error() turns gateway/proxy bodies into one readable line.
-import importlib.util
+import sys
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("peditx_ai", Path(__file__).resolve().parents[1] / "src" / "peditx_ai.py")
-mod = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(mod)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from peditx_ai import api_errors as mod
 
 HTML = "<!DOCTYPE html><html><head><title>Not Found</title></head><body><h1>The page you requested was not found.</h1></body></html>"
 cases = [
