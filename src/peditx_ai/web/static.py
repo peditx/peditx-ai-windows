@@ -16,6 +16,7 @@ _ICON_FILES = {
     "/icons/android-192.png": "android-192.png",
     "/icons/android-512.png": "android-512.png",
 }
+_FONT_FILES = {"/fonts/DepartureMono-Regular.woff2": "DepartureMono-Regular.woff2"}
 _PWA_FILES = {
     "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json; charset=utf-8"),
     "/sw.js": ("sw.js", "application/javascript; charset=utf-8"),
@@ -45,6 +46,8 @@ class StaticAssets:
             return self._logo()
         if request_path in _ICON_FILES:
             return self._icon(_ICON_FILES[request_path])
+        if request_path in _FONT_FILES:
+            return self._font(_FONT_FILES[request_path])
         if request_path in _PWA_FILES:
             return self._pwa_file(request_path)
         return None
@@ -71,6 +74,14 @@ class StaticAssets:
         return StaticResource(
             body,
             "image/png",
+            {"Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff"},
+        )
+
+    def _font(self, filename: str) -> StaticResource:
+        body = self._read(self._paths.web_dir / "fonts" / filename, "font missing")
+        return StaticResource(
+            body,
+            "font/woff2",
             {"Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff"},
         )
 
