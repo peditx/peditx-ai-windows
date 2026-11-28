@@ -98,7 +98,7 @@ TOOLS = [
 
 def load_config():
     try:
-        value=json.loads(CONFIG.read_text())
+        value=json.loads(CONFIG.read_text(encoding="utf-8"))
     except (OSError, ValueError): value={}
     try: timeout=min(MAX_TIMEOUT,max(MIN_TIMEOUT,int(value.get("timeout",DEFAULT_TIMEOUT))))
     except (TypeError,ValueError): timeout=DEFAULT_TIMEOUT
@@ -227,7 +227,7 @@ def prune_attachments(sessions):
 
 def load_sessions():
     try:
-        value=json.loads(SESSIONS_FILE.read_text())
+        value=json.loads(SESSIONS_FILE.read_text(encoding="utf-8"))
         return value if isinstance(value,dict) else {}
     except (OSError,ValueError): return {}
 
@@ -243,7 +243,7 @@ def store_session(session_id,title,messages):
         sessions=dict(sorted(sessions.items(),key=lambda pair:pair[1].get("updated",0),reverse=True)[:50])
         STATE_DIR.mkdir(parents=True,exist_ok=True)
         temp=SESSIONS_FILE.with_suffix(".tmp")
-        temp.write_text(json.dumps(sessions,ensure_ascii=False)); os.replace(temp,SESSIONS_FILE)
+        temp.write_text(json.dumps(sessions,ensure_ascii=False),encoding="utf-8"); os.replace(temp,SESSIONS_FILE)
         prune_attachments(sessions)
 
 def session_summaries():
@@ -552,7 +552,7 @@ def run_tool(name,args,mode):
             if p.exists():
                 backup=p.with_name(p.name+".peditx-ai-backup")
                 backup.write_bytes(p.read_bytes())
-            p.write_text(data); return {"output":f"Wrote: {p}"}
+            p.write_text(data,encoding="utf-8"); return {"output":f"Wrote: {p}"}
         if name=="run_command":
             if mode in {"observe","plan"}: raise PermissionError("Read-only modes do not allow commands.")
             command=str(args.get("command",""))
@@ -671,7 +671,7 @@ def save_config(config):
         if source.get("id")==active:
             source.update(endpoint=config.get("endpoint",""),model=config.get("model",""),api_key=config.get("api_key","")); break
     APP_DIR.mkdir(parents=True,exist_ok=True)
-    CONFIG.write_text(json.dumps(config,ensure_ascii=False))
+    CONFIG.write_text(json.dumps(config,ensure_ascii=False),encoding="utf-8")
 
 def choose_cli_model():
     models=discover_models()
@@ -826,7 +826,7 @@ def run_web_server():
                 if not session: self._json({"error":"Conversation not found."},404); return
                 self._json(session); return
             if self.path!="/": self._json({"error":"not found"},404); return
-            try: page=HTML_PATH.read_text().replace("__TOKEN__",self.token).encode()
+            try: page=HTML_PATH.read_text(encoding="utf-8").replace("__TOKEN__",self.token).encode()
             except OSError: self._json({"error":"UI file missing"},500); return
             self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.send_header("Content-Length",str(len(page))); self.send_header("Cache-Control","no-store"); self.send_header("Content-Security-Policy","default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"); self.end_headers(); self.wfile.write(page)
         def do_POST(self):
@@ -928,7 +928,7 @@ def run_web_server():
                     with SESSIONS_LOCK:
                         sessions=load_sessions(); sessions.pop(str(body.get("id","")),None)
                         if sessions:
-                            STATE_DIR.mkdir(parents=True,exist_ok=True); temp=SESSIONS_FILE.with_suffix(".tmp"); temp.write_text(json.dumps(sessions,ensure_ascii=False)); os.replace(temp,SESSIONS_FILE)
+                            STATE_DIR.mkdir(parents=True,exist_ok=True); temp=SESSIONS_FILE.with_suffix(".tmp"); temp.write_text(json.dumps(sessions,ensure_ascii=False),encoding="utf-8"); os.replace(temp,SESSIONS_FILE)
                         else:
                             try: SESSIONS_FILE.unlink()
                             except FileNotFoundError: pass
