@@ -9,6 +9,13 @@ description = "A user-controlled Windows AI assistant with a local web UI and CL
 readme = "README-fa.md"
 requires-python = ">=3.10"
 dependencies = []
+authors = [
+    {name = "Pedram Hosseini", email = "peditx@example.com"},
+    {name = "hajidragon", email = "hajidragon@example.com"}
+]
+maintainers = [
+    {name = "Pedram Hosseini", email = "peditx@example.com"}
+]
 
 [project.scripts]
 peditx-ai = "peditx_ai.main:main"
