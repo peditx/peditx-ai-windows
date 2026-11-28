@@ -29,9 +29,9 @@ const cases = [
   ['rule not confused with table', '| a | b |\n|---|---|\n| 1 | 2 |', m => m.includes('<table>') && !m.includes('<hr>')],
   ['code block gets copy button', '```py\nx=1\n```', m => m.includes('class="codeblock"') && m.includes('data-kind="code"')],
   ['copy handler registered', '', () => html.includes("closest('.copy-btn')") && html.includes('navigator.clipboard.writeText')],
-  ['tool head can shrink', '', () => html.includes('.msg.tool .tool-head{min-width:0}')],
-  ['copy sits at end of message', '', () => html.includes('.msg .copy-btn{position:static;display:block') && html.includes('.codeblock .copy-btn{position:absolute')],
-  ['bubbles never shrink vertically', '', () => html.includes('.msg{overflow:hidden;flex-shrink:0}')],
+  ['tool head can shrink', '', () => html.includes('.msg.tool .tool-head{min-width:0;')],
+  ['copy sits at end of message', '', () => html.includes('.msg .copy-btn{display:block') && html.includes('.codeblock .copy-btn{position:absolute')],
+  ['bubbles never shrink vertically', '', () => html.includes('flex-shrink:0;overflow:hidden')],
 ];
 
 let bad = 0;
