@@ -87,4 +87,4 @@ peditx-ai --cli "این فولدر را خلاصه کن"
 
 ## معماری و مشارکت
 
-[CONTRIBUTING.md](CONTRIBUTING.md) را ببینید. هسته فقط stdlib است؛ کد سیستم‌محور در همان `src/peditx_ai.py` و با شاخه‌های `os.name == "nt"` می‌ماند. انتشار از مخزن builder روی GitHub Actions انجام می‌شود؛ هرگز locally کامپایل نکنید.
+[CONTRIBUTING.md](CONTRIBUTING.md) را ببینید. هسته فقط stdlib است؛ کد سیستم‌محور در پکیج `src/peditx_ai/` و با شاخه‌های `os.name == "nt"` می‌ماند. انتشار از مخزن builder روی GitHub Actions انجام می‌شود؛ هرگز locally کامپایل نکنید.
