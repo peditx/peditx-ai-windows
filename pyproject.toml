@@ -11,8 +11,10 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-peditx-ai = "peditx_ai:main"
+peditx-ai = "peditx_ai.main:main"
 
 [tool.setuptools]
-py-modules = ["peditx_ai"]
 package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

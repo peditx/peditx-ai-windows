@@ -7,6 +7,6 @@ python -m pip install --quiet --upgrade pip pyinstaller
 python -m PyInstaller --noconfirm --onefile --name PeDitX-AI `
     --icon assets\peditx-ai.ico `
     --add-data "web;web" --add-data "assets;assets" `
-    --paths src src\peditx_ai.py
+    --paths src src\run_peditx_ai.py
 
 Write-Host "Built dist\PeDitX-AI.exe"
