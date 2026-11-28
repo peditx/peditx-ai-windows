@@ -1,0 +1,18 @@
+name: branch-policy
+on:
+  pull_request:
+    branches: [main, dev]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          if [ "$BASE" = main ] && [ "$HEAD" != dev ]; then
+            echo "::error::PRs into main must come from dev (got $HEAD)"; exit 1
+          fi
+          if [ "$BASE" = dev ] && ! echo "$HEAD" | grep -Eq '^(feat|bug|fix|chore|docs|refactor|test|ci|perf|style|build)/[a-z0-9][a-z0-9._-]*$'; then
+            echo "::error::PRs into dev must come from <type>/<name> (got $HEAD)"; exit 1
+          fi
