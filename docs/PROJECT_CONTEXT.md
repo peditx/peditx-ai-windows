@@ -4,7 +4,7 @@ PeDitX-AI for Windows: a user-controlled AI assistant with a loopback-only local
 
 ## Layout
 
-- `src/peditx_ai.py`: everything backend (HTTP service, CLI, provider client, policy, sessions, memory, skills, git sync). Stdlib only, Python >= 3.10.
+- `src/peditx_ai/`: backend package (`web/` HTTP + API, `cli.py`, `model_client.py`, `tools/`, `sessions.py`, `persona.py`, `skills.py`, `remote_sync.py`; `services.py` wires them). Stdlib only, Python >= 3.10.
 - `web/`: `index.html` UI, PWA manifest, network-only service worker.
 - `install/`, `packaging/`: PowerShell installer, PyInstaller build, NSIS installer.
 - `scripts/`: static checks (`check-errors.py`, `test-trim-history.py`, `check-render.js`) and `git-guard.py`.
@@ -20,6 +20,6 @@ PeDitX-AI for Windows: a user-controlled AI assistant with a loopback-only local
 
 ## Workflow
 
-- Run before pushing: `python3 -m py_compile src/peditx_ai.py`, `python3 scripts/check-errors.py`, `python3 scripts/test-trim-history.py`, `node scripts/check-render.js`.
+- Run before pushing: `python3 -m compileall -q src/peditx_ai`, `python3 scripts/check-errors.py`, `python3 scripts/test-trim-history.py`, `node scripts/check-render.js`.
 - Never compile locally; CI (`.github/workflows/build.yml`) builds the exe and installer.
 - Git rules: see `docs/GIT_PRACTICES.md`. Short version: never touch `main`; branch `<type>/<name>` from `dev`; PR into `dev`; only `dev` merges to `main`.
