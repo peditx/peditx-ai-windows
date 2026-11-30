@@ -10,7 +10,7 @@ from ..services import Services
 DEFAULT_BODY_LIMIT = 2_000_000
 LARGE_BODY_LIMIT = 12_000_000
 _LARGE_BODY_PATHS = frozenset({"/api/chat", "/api/attachment"})
-MAX_CHAT_MESSAGES = 80
+MAX_CHAT_MESSAGES = 2000  # model_client.trim_history bounds context; this is only a sanity cap
 
 JsonObject = dict[str, Any]
 

@@ -13,7 +13,7 @@ from .constants import MAX_SAVED_SESSIONS
 from .paths import AppPaths
 from .util import atomic_write_text
 
-MAX_MESSAGES = 200
+MAX_MESSAGES = 2000  # MAX_ENCODED_BYTES is the real bound
 MAX_ENCODED_BYTES = 4_000_000
 _SESSION_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
